@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Kenisha! 🎂</title>
+    <meta name="description" content="A special birthday celebration page for the one and only Kenisha!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ── Sparkle cursor trail canvas ── -->
+    <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+    <!-- ── Birthday ticker banner ── -->
+    <div class="ticker-banner" aria-label="Birthday celebration banner">
+        <div class="ticker-track">
+            <span>🎂 Happy Birthday Kenisha! 🎉 &nbsp;&bull;&nbsp; 🌟 You're amazing! &nbsp;&bull;&nbsp; 🎀 It's your special day! &nbsp;&bull;&nbsp; 💕 Celebrating YOU! &nbsp;&bull;&nbsp; 🍰 Make a wish! &nbsp;&bull;&nbsp; ✨ Party time! &nbsp;&bull;&nbsp;</span>
+            <span>🎂 Happy Birthday Kenisha! 🎉 &nbsp;&bull;&nbsp; 🌟 You're amazing! &nbsp;&bull;&nbsp; 🎀 It's your special day! &nbsp;&bull;&nbsp; 💕 Celebrating YOU! &nbsp;&bull;&nbsp; 🍰 Make a wish! &nbsp;&bull;&nbsp; ✨ Party time! &nbsp;&bull;&nbsp;</span>
+        </div>
+    </div>
+
+    <!-- Floating background emojis -->
+    <div class="floaties" aria-hidden="true">
+        <span class="floaty" style="--x:5%; --delay:0s; --dur:7s; --size:2rem;">🧸</span>
+        <span class="floaty" style="--x:12%; --delay:1s; --dur:9s; --size:1.6rem;">🌸</span>
+        <span class="floaty" style="--x:20%; --delay:2s; --dur:8s; --size:1.8rem;">🎀</span>
+        <span class="floaty" style="--x:30%; --delay:0.5s; --dur:10s; --size:1.4rem;">✨</span>
+        <span class="floaty" style="--x:40%; --delay:3s; --dur:7s; --size:1.6rem;">🍭</span>
+        <span class="floaty" style="--x:52%; --delay:1.5s; --dur:9s; --size:2rem;">🎈</span>
+        <span class="floaty" style="--x:62%; --delay:0.8s; --dur:8s; --size:1.5rem;">🦋</span>
+        <span class="floaty" style="--x:70%; --delay:2.5s; --dur:10s; --size:1.8rem;">💝</span>
+        <span class="floaty" style="--x:80%; --delay:1.2s; --dur:7s; --size:1.6rem;">🌷</span>
+        <span class="floaty" style="--x:88%; --delay:3.5s; --dur:9s; --size:2rem;">🎁</span>
+        <span class="floaty" style="--x:93%; --delay:0.3s; --dur:8s; --size:1.5rem;">🌟</span>
+        <span class="floaty" style="--x:8%;  --delay:4s; --dur:11s; --size:1.4rem;">🎊</span>
+        <span class="floaty" style="--x:55%; --delay:4.5s; --dur:9s; --size:1.6rem;">🍰</span>
+        <span class="floaty" style="--x:45%; --delay:5s; --dur:8s; --size:1.3rem;">🥳</span>
+        <span class="floaty" style="--x:75%; --delay:5.5s; --dur:10s; --size:1.8rem;">🧸</span>
+        <span class="floaty" style="--x:25%; --delay:6s; --dur:7s; --size:1.5rem;">🌈</span>
+    </div>
+
+    <!-- ── HERO ── -->
+    <section class="hero" id="hero">
+        <p class="top-label">✨ A very special message just for you ✨</p>
+
+        <div class="envelope-wrapper" id="envelope">
+            <div class="envelope">
+                <div class="front flap"></div>
+                <div class="front pocket"></div>
+                <div class="letter">
+                    <h1 class="greeting">Happy Birthday,<br>Kenisha! 🎉</h1>
+                    <div class="message">
+                        <p>Today is YOUR day, Kenisha! ✨ May it be as bright, beautiful, and amazing as you are.</p>
+                        <p>Wishing you endless joy, laughter, and all the cake you can eat. 🎂</p>
+                        <p class="signature">With love 💕</p>
+                    </div>
+                </div>
+                <div class="heart" id="heart"></div>
+            </div>
+            <p class="click-text">Click the heart to open! 💌</p>
+        </div>
+
+        <a class="scroll-hint" href="#quiz">
+            <span>Test your knowledge 🎯</span>
+            <span class="arrow">↓</span>
+        </a>
+    </section>
+
+    <!-- ── QUIZ SECTION ── -->
+    <section class="quiz-section" id="quiz">
+        <div class="quiz-header">
+            <h2 class="quiz-title">🎯 How well do you know us?</h2>
+            <p class="quiz-sub">Answer all 7 questions and find out! 😄</p>
+        </div>
+
+        <div class="quiz-progress-bar-wrapper">
+            <div class="quiz-progress-bar" id="quiz-progress"></div>
+        </div>
+        <p class="quiz-progress-text" id="quiz-progress-text">Question 1 of 7</p>
+
+        <div class="quiz-cards" id="quiz-cards">
+
+            <!-- Q1 -->
+            <div class="quiz-card active" data-q="1">
+                <p class="quiz-question">🌟 Where did we first meet?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="true">🪔 Garba Night</button>
+                    <button class="quiz-option" data-correct="false">🍽️ Ramkrishna Restaurant</button>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="quiz-card" data-q="2">
+                <p class="quiz-question">🍴 Where did we first dine out together?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">🥗 Gokul</button>
+                    <button class="quiz-option" data-correct="true">🍛 Ramkrishna Restaurant</button>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="quiz-card" data-q="3">
+                <p class="quiz-question">🤔 What is meant by PDP?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">🚗 Peter Drives Pushkar</button>
+                    <button class="quiz-option" data-correct="true">😎 Padrya Don PCCOER</button>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="quiz-card" data-q="4">
+                <p class="quiz-question">💬 What do we call you?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="true">🤏 Bauni, Butri, Chotu</button>
+                    <button class="quiz-option" data-correct="false">🙏 Kenisha Mata ki Jai</button>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="quiz-card" data-q="5">
+                <p class="quiz-question">❤️ What do you love the most?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="true">🥳 Hanging out with us</button>
+                    <button class="quiz-option" data-correct="false">☕ Nescafe cold coffee</button>
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="quiz-card" data-q="6">
+                <p class="quiz-question">🌸 What does Anushka call you?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="false">🐾 Kennu</button>
+                    <button class="quiz-option" data-correct="true">🫶 Meraaa Bochu</button>
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="quiz-card" data-q="7">
+                <p class="quiz-question">🍽️ Will you treat us with a Biryani Party?</p>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="true">🎉 Yess absolutely!</button>
+                    <button class="quiz-option" data-correct="true">🥟 Biryani nhi Momos chalega</button>
+                    <button class="quiz-option" data-correct="true">📢 I'll shout &quot;It's my Birthday!&quot; in class wearing garlands 😂</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Result screen -->
+        <div class="quiz-result" id="quiz-result" style="display:none;">
+            <div class="result-emoji" id="result-emoji">🎉</div>
+            <h3 class="result-title" id="result-title">You aced it!</h3>
+            <p class="result-score" id="result-score">7 / 7 correct</p>
+            <p class="result-msg" id="result-msg">Kenisha knows her people! 💕</p>
+            <button class="retry-btn" id="retry-btn">🔄 Play Again</button>
+        </div>
+
+        <div class="quiz-scroll-hint">
+            <a href="#memories">👇 Now check our memories!</a>
+        </div>
+    </section>
+
+    <!-- ── QUIZ VIDEO ── -->
+    <section class="film-section" id="quiz-film">
+        <div class="film-header">
+            <h2 class="film-title">🎥 A Special Message for You</h2>
+            <p class="film-sub">Before the memories... watch this 💕</p>
+        </div>
+        <div class="film-player-wrapper">
+            <div class="film-player">
+                <video src="./assets/Video_3.mp4" controls preload="metadata" playsinline></video>
+            </div>
+        </div>
+        <p class="film-caption">Because you deserve the world, Kenisha 🌸</p>
+    </section>
+
+    <!-- ── SCRAPBOOK TIMELINE ── -->
+    <section class="memories-section" id="memories">
+        <div class="memories-header">
+            <h2 class="memories-title">📸 Our Scrapbook</h2>
+            <p class="memories-sub">Tap each polaroid to flip it and reveal the memory ✨</p>
+        </div>
+
+        <div class="timeline">
+            <!-- Memory 1 -->
+            <div class="timeline-item left" id="tl-1">
+                <div class="timeline-dot">💃</div>
+                <div class="timeline-card-wrapper" data-revealed="false">
+                    <div class="tape tape-1"></div>
+                    <div class="timeline-card-inner">
+                        <div class="timeline-card-front">
+                            <div class="timeline-date">Garba Night!!</div>
+                            <div class="timeline-caption">First interactive moments together..</div>
+                            <div class="reveal-hint">
+                                <span class="reveal-icon">💌</span>
+                                <span class="reveal-text">Tap to open</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card-back">
+                            <img src="./assets/Image_1.jpeg" alt="Garba Night" loading="lazy">
+                            <img src="./assets/Image_2.jpeg" alt="Garba Night 2" loading="lazy">
+                            <p class="timeline-note">The journey begins!! 💕</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 2 -->
+            <div class="timeline-item right" id="tl-2">
+                <div class="timeline-dot">🎯</div>
+                <div class="timeline-card-wrapper" data-revealed="false">
+                    <div class="tape tape-2"></div>
+                    <div class="timeline-card-inner">
+                        <div class="timeline-card-front">
+                            <div class="timeline-date">Millenium</div>
+                            <div class="timeline-caption">Welding the chain of beautiful loves!</div>
+                            <div class="reveal-hint">
+                                <span class="reveal-icon">💌</span>
+                                <span class="reveal-text">Tap to open</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card-back">
+                            <img src="./assets/Image_3.jpeg" alt="Millenium" loading="lazy">
+                            <img src="./assets/Image_4.jpeg" alt="Millenium 2" loading="lazy">
+                            <p class="timeline-note">More connections, more fun, more games, more memories, that will forever have a great place in in clg life 🌟</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 3 -->
+            <div class="timeline-item left" id="tl-3">
+                <div class="timeline-dot">🌹</div>
+                <div class="timeline-card-wrapper" data-revealed="false">
+                    <div class="tape tape-3"></div>
+                    <div class="timeline-card-inner">
+                        <div class="timeline-card-front">
+                            <div class="timeline-date">First Date!!</div>
+                            <div class="timeline-caption">Love you!!</div>
+                            <div class="reveal-hint">
+                                <span class="reveal-icon">💌</span>
+                                <span class="reveal-text">Tap to open</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card-back">
+                            <img src="./assets/Image_5.jpeg" alt="First Date" loading="lazy">
+                            <p class="timeline-note">First date Ever..Love you!! 💕</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 4 -->
+            <div class="timeline-item right" id="tl-4">
+                <div class="timeline-dot">🏍️</div>
+                <div class="timeline-card-wrapper" data-revealed="false">
+                    <div class="tape tape-4"></div>
+                    <div class="timeline-card-inner">
+                        <div class="timeline-card-front">
+                            <div class="timeline-date">First Bike Ride!!</div>
+                            <div class="timeline-caption">Looking for the best rider around here...</div>
+                            <div class="reveal-hint">
+                                <span class="reveal-icon">💌</span>
+                                <span class="reveal-text">Tap to open</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card-back">
+                            <video src="./assets/Video_1.mp4" controls preload="metadata"></video>
+                            <p class="timeline-note">Remember the moment U made us fly high up in the air 🏍️✨</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 5 -->
+            <div class="timeline-item left" id="tl-5">
+                <div class="timeline-dot">🎡</div>
+                <div class="timeline-card-wrapper" data-revealed="false">
+                    <div class="tape tape-1"></div>
+                    <div class="timeline-card-inner">
+                        <div class="timeline-card-front">
+                            <div class="timeline-date">Amusement park plan!!</div>
+                            <div class="timeline-caption">1st sem had a successfully executed tour..</div>
+                            <div class="reveal-hint">
+                                <span class="reveal-icon">💌</span>
+                                <span class="reveal-text">Tap to open</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card-back">
+                            <img src="./assets/Image_6.jpeg" alt="Amusement Park" loading="lazy">
+                            <p class="timeline-note">Finally we can say 1st sem had a successfully executed tour.. Loved your crazyness, cuteness and completely lots of love to the way you take care of your people. 🎡🎢</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 6 -->
+            <div class="timeline-item right" id="tl-6">
+                <div class="timeline-dot">🍦</div>
+                <div class="timeline-card-wrapper" data-revealed="false">
+                    <div class="tape tape-2"></div>
+                    <div class="timeline-card-inner">
+                        <div class="timeline-card-front">
+                            <div class="timeline-date">Together Bunks!!</div>
+                            <div class="timeline-caption">A useless hunger to spend time</div>
+                            <div class="reveal-hint">
+                                <span class="reveal-icon">💌</span>
+                                <span class="reveal-text">Tap to open</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card-back">
+                            <img src="./assets/Image_7.jpeg" alt="Together Bunks" loading="lazy">
+                            <video src="./assets/Video_2.mp4" controls preload="metadata"></video>
+                            <p class="timeline-note">The times we all had to die for attendance but also had a useless hunger to spend time on games, ice creams, Momos and much more... This all stuffs have created a special n unique way of loving each other... 🍦💕</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Memory 7 -->
+            <div class="timeline-item left" id="tl-7">
+                <div class="timeline-dot">👯‍♀️</div>
+                <div class="timeline-card-wrapper" data-revealed="false">
+                    <div class="tape tape-3"></div>
+                    <div class="timeline-card-inner">
+                        <div class="timeline-card-front">
+                            <div class="timeline-date">Dance time!!</div>
+                            <div class="timeline-caption">Creating new ideas</div>
+                            <div class="reveal-hint">
+                                <span class="reveal-icon">💌</span>
+                                <span class="reveal-text">Tap to open</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card-back">
+                            <img src="./assets/Image_8.jpeg" alt="Dance time" loading="lazy">
+                            <p class="timeline-note">Those sweaty evenings when we practice together creating new ideas creating new steps, we have for it a lot.. Definitely there are much much much a lot more to come!!! 💃🎶</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 8 -->
+            <div class="timeline-item right" id="tl-8">
+                <div class="timeline-dot">😄</div>
+                <div class="timeline-card-wrapper" data-revealed="false">
+                    <div class="tape tape-4"></div>
+                    <div class="timeline-card-inner">
+                        <div class="timeline-card-front">
+                            <div class="timeline-date">The Hampi!!</div>
+                            <div class="timeline-caption">Enjoy urr life</div>
+                            <div class="reveal-hint">
+                                <span class="reveal-icon">💌</span>
+                                <span class="reveal-text">Tap to open</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card-back">
+                            <img src="./assets/Image_9.jpeg" alt="The Hampi" loading="lazy">
+                            <p class="timeline-note">Those precious moments, we all love them, missed some of our friends, but genuinely we crossed our limits of masti and backchodi.. Love ur dressing sense and style and always we all are huge fans our your precious smile just keep smiling and enjoy urr life ✨</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SHORT FILM ── -->
+    <section class="film-section" id="film">
+        <div class="film-header">
+            <h2 class="film-title">🎬 A Little Film, Just For You</h2>
+            <p class="film-sub">Sit back, relax, and press play 🍿✨</p>
+        </div>
+        <div class="film-player-wrapper">
+            <div class="film-player">
+                <video src="./assets/Video_4.mp4" controls preload="metadata" playsinline></video>
+            </div>
+        </div>
+        <p class="film-caption">Made with a whole lot of love 💕 Happy Birthday, Kenisha! 🎂</p>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="site-footer">
+        <p>Made with 💕 just for you, Kenisha 🎂</p>
+        <p class="footer-emojis">🧸 🌸 🎀 🍭 🦋 💝 🌟</p>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
